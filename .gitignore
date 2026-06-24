@@ -1,0 +1,52 @@
+# ========================= DATA & MODELS =========================
+# Large binary files - not suitable for Git
+preprocessed_data/
+# features/
+# models/
+dataset/
+
+# ========================= OUTPUTS =========================
+# Generated results and predictions (reproducible by running scripts)
+predictions/
+
+# ========================= PYTHON =========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+env/
+.venv/
+.env/
+
+# ========================= JUPYTER =========================
+.ipynb_checkpoints/
+*.ipynb
+
+# ========================= IDE =========================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# ========================= OS =========================
+.DS_Store
+Thumbs.db
+desktop.ini
+*.lnk
+
+# ========================= MISC =========================
+*.log
+*.tmp
+*.bak
+*.orig

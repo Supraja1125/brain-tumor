@@ -1,0 +1,119 @@
+
+=================================================================
+  BRAIN TUMOR MRI CLASSIFICATION - QUICK RESULTS
+  Loading saved models & pre-extracted features (NO retraining)
+=================================================================
+
+[1/3] Loading saved models...
+  [OK] SVM model loaded
+  [OK] Scaler loaded
+  [OK] PCA loaded
+
+[2/3] Loading pre-extracted features...
+  [OK] Train features: (8960, 1280)
+  [OK] Val features:   (1120, 1280)
+  [OK] Test features:  (1600, 1280)
+
+[3/3] Running SVM predictions (instant)...
+
+=================================================================
+  RESULTS
+=================================================================
+
+  +-------------------------------+-----------+
+  | Metric                        |   Value   |
+  +-------------------------------+-----------+
+  | Training Accuracy             |   100.00% |
+  | Validation Accuracy           |    95.98% |
+  | Test Accuracy                 |    91.88% |
+  +-------------------------------+-----------+
+  | Precision (   macro)         |    92.40% |
+  | Recall (   macro)            |    91.88% |
+  | F1-Score (   macro)          |    91.74% |
+  +-------------------------------+-----------+
+  | Precision (   micro)         |    91.88% |
+  | Recall (   micro)            |    91.88% |
+  | F1-Score (   micro)          |    91.88% |
+  +-------------------------------+-----------+
+  | Precision (weighted)         |    92.40% |
+  | Recall (weighted)            |    91.88% |
+  | F1-Score (weighted)          |    91.74% |
+  +-------------------------------+-----------+
+
+  DETAILED CLASSIFICATION REPORT:
+  ------------------------------------------------------------
+                precision    recall  f1-score   support
+  
+        Glioma     0.9592    0.7650    0.8512       400
+    Meningioma     0.8206    0.9375    0.8751       400
+      No Tumor     0.9410    0.9975    0.9684       400
+     Pituitary     0.9750    0.9750    0.9750       400
+  
+      accuracy                         0.9187      1600
+     macro avg     0.9240    0.9188    0.9174      1600
+  weighted avg     0.9240    0.9187    0.9174      1600
+  
+
+  CONFUSION MATRIX:
+  ------------------------------------------------------------
+                     Glioma    Mening    No Tum    Pituit
+                   --------------------------------------
+           Glioma      306*        74        19         1   (76.5%)
+       Meningioma        10      375*         6         9   (93.8%)
+         No Tumor         0         1      399*         0   (99.8%)
+        Pituitary         3         7         0      390*   (97.5%)
+
+  (* = correct predictions along diagonal)
+
+  PER-CLASS PERFORMANCE:
+  ------------------------------------------------------------
+            Class   Precision      Recall    F1-Score   Support
+  ------------------------------------------------------------
+           Glioma      95.92%      76.50%      85.12%       400
+       Meningioma      82.06%      93.75%      87.51%       400
+         No Tumor      94.10%      99.75%      96.84%       400
+        Pituitary      97.50%      97.50%      97.50%       400
+
+  DATASET SPLIT:
+  ----------------------------------------
+  Training images:      8960
+  Validation images:    1120
+  Test images:          1600
+  Total images:        11680
+  Number of classes:       4
+
+  MODEL PIPELINE:
+  ----------------------------------------
+  Feature Extractor:  MobileNetV2 (ImageNet)
+  Feature Dimension:  1280 -> PCA -> 200
+  Classifier:         SVM (kernel=rbf, C=10)
+
+  SAVED VISUALIZATION FILES:
+  ----------------------------------------
+  [OK] results/confusion_matrix.png (174 KB)
+  [OK] results/classification_report.png (61 KB)
+  [OK] results/roc_curves.png (179 KB)
+  [OK] results/model_comparison.png (74 KB)
+  [OK] results/accuracy_comparison.png (42 KB)
+  [OK] results/gradcam_grid.png (7830 KB)
+  [OK] results/sample_images.png (1546 KB)
+  [OK] results/pca_variance.png (51 KB)
+  [OK] results/dataset_distribution.png (76 KB)
+
+  PREDICTION REPORTS (9 files):
+  ----------------------------------------
+  [OK] predictions/prediction_Te-aug-me_14.png
+  [OK] predictions/prediction_Tr-gl_12.png
+  [OK] predictions/prediction_brain_mri_1.png
+  [OK] predictions/prediction_glioblastoma_coronal.png
+  [OK] predictions/prediction_glioblastoma_multiforme.png
+  [OK] predictions/prediction_huge_meningioma.png
+  [OK] predictions/prediction_mri_image.png
+  [OK] predictions/prediction_pituitary_macroadenoma.png
+  [OK] predictions/prediction_pituitary_mri.png
+
+=================================================================
+  DONE! All results displayed from saved models.
+  No retraining was needed.
+=================================================================
+
